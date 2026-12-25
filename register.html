@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Gov Prep Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <section class="auth-form-section">
+            <div class="auth-heading">
+                <h2>Create Account</h2>
+                <p class="auth-sub">Join Gov Prep Hub and start your preparation</p>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+
+                <div class="auth-field">
+                    <div class="auth-input-wrap">
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Full Name"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <div class="auth-input-wrap">
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Email Address"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <div class="auth-input-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create Password (8+ characters)"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    CREATE ACCOUNT
+                </button>
+
+                <p id="registerMessage" role="status"></p>
+
+            </form>
+
+            <p class="auth-sub">
+                Already have an account?
+                <a href="auth.html">Sign In</a>
+            </p>
+        </section>
+
+        <section class="auth-welcome">
+            <div class="auth-welcome-content">
+                <h1>Welcome!</h1>
+                <p>Your journey towards your dream government job starts here.</p>
+                <a href="auth.html" class="auth-signup-btn">SIGN IN</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="config.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>

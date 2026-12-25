@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Gov Prep Hub — free all-in-one preparation platform for SSC, UPSC, Banking, Railways and State PSC exams. Track syllabus, take quizzes, compete with friends, and achieve your dream government job.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a1e3f">
+  <title>Gov Prep Hub — Free Government Exam Preparation</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1e3f'/%3E%3Cpath d='M16 6 6 12h20zM9 14v9M13 14v9M19 14v9M23 14v9M7 24h18v2H7z' fill='none' stroke='%2334d399' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<main class="page" id="main">
+
+  <!-- ================= BREADCRUMBS ================= -->
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <span class="crumb-current">My workspace</span>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Overview</span>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-text">
+      <span class="eyebrow"><i data-icon="sun" aria-hidden="true"></i>Student workspace</span>
+      <h1 id="heroTitle">Welcome to Gov Prep Hub!</h1>
+      <p class="tagline">Your dream is the destination. Your progress is the journey. Prepare smart for SSC, UPSC, Banking, Railways and State PSC — all in one place, completely free.</p>
+
+      <span class="chip">
+        <i data-icon="target" aria-hidden="true"></i>
+        <span id="targetChip" aria-live="polite">Target exam: Not selected</span>
+      </span>
+
+      <div class="cta-row">
+        <button class="btn-primary" id="continueBtn" type="button" aria-describedby="hint">
+          Continue Preparation <i data-icon="arrow" aria-hidden="true"></i>
+        </button>
+        <span class="hint" id="hint" role="status">Pick an exam to get started.</span>
+      </div>
+
+      <ul class="hero-facts" aria-label="Platform highlights">
+        <li><b>5</b> exam tracks</li>
+        <li><b>2,000+</b> practice questions</li>
+        <li><b>100%</b> free forever</li>
+      </ul>
+    </div>
+
+    <!-- Government-inspired hero illustration (capitol building) -->
+    <svg class="hero-art" viewBox="0 0 540 200" fill="none"
+         stroke="var(--art-stroke, #34d399)" stroke-width="1"
+         stroke-linejoin="round" stroke-linecap="round"
+         aria-hidden="true" focusable="false">
+
+      <g opacity=".35">
+        <circle cx="270" cy="95" r="92"/>
+        <circle cx="270" cy="95" r="72" stroke-dasharray="2 4"/>
+        <path d="M360 40l30-6 20-22 40-8" stroke-width=".8"/>
+        <circle cx="440" cy="4"  r="2" fill="var(--art-stroke, #34d399)" stroke="none"/>
+        <circle cx="390" cy="34" r="2" fill="var(--art-stroke, #34d399)" stroke="none"/>
+        <path d="M30 70v8M26 74h8M80 44v8M76 48h8M450 110v8M446 114h8"/>
+      </g>
+
+      <!-- dome -->
+      <path d="M270 6v14M265 11h10"/>
+      <path d="M236 52q0-32 34-32t34 32z"/>
+      <path d="M270 20v32M252 24v28M288 24v28"/>
+      <rect x="232" y="52" width="76" height="6"/>
+      <rect x="238" y="58" width="64" height="26"/>
+      <path d="M246 58v26M256 58v26M266 58v26M276 58v26M286 58v26M294 58v26"/>
+
+      <!-- portico -->
+      <path d="M205 100l65-24 65 24z"/>
+      <path d="M222 97l48-17 48 17"/>
+      <rect x="205" y="100" width="130" height="6"/>
+      <path d="M212 106v52M226 106v52M240 106v52M255 106v52M285 106v52M300 106v52M314 106v52M328 106v52"/>
+      <path d="M255 158v-40a15 15 0 0 1 30 0v40"/>
+      <path d="M270 118v40"/>
+      <rect x="200" y="158" width="140" height="6"/>
+      <rect x="192" y="164" width="156" height="6"/>
+      <rect x="184" y="170" width="172" height="6"/>
+
+      <!-- wings (left drawn, right mirrored around x = 270) -->
+      <g id="wing">
+        <rect x="40" y="112" width="135" height="6"/>
+        <rect x="48" y="104" width="119" height="8"/>
+        <path d="M54 118v52M68 118v52M82 118v52M96 118v52M110 118v52M124 118v52M138 118v52M152 118v52M166 118v52"/>
+        <rect x="40" y="170" width="150" height="6"/>
+        <path d="M60 98h80M100 98v6"/>
+      </g>
+      <use href="#wing" transform="translate(540 0) scale(-1 1)"/>
+
+      <path d="M20 176h500M20 182h500"/>
+    </svg>
+  </section>
+
+  <!-- ================= EXPLORE EXAMS ================= -->
+  <section class="section" id="exams" aria-labelledby="examsTitle">
+    <div class="section-head">
+      <div>
+        <span class="label">Explore exams</span>
+        <h2 id="examsTitle">Choose your exam</h2>
+        <p class="muted">Pick a track to unlock its syllabus, quizzes and mock tests. You can switch anytime.</p>
+      </div>
+      <span class="pill">5 exam tracks</span>
+    </div>
+
+    <div class="exam-grid">
+      <article class="exam-card">
+        <span class="ic"><i data-icon="bank" aria-hidden="true"></i></span>
+        <h3>SSC</h3>
+        <p>Staff Selection Commission</p>
+        <div class="meta"><span>CGL</span><span>CHSL</span><span>MTS</span><span>GD</span></div>
+        <button class="go" type="button" data-exam="SSC">Choose exam <i data-icon="arrow" aria-hidden="true"></i></button>
+      </article>
+
+      <article class="exam-card">
+        <span class="ic"><i data-icon="brief" aria-hidden="true"></i></span>
+        <h3>UPSC</h3>
+        <p>Civil Services Examination</p>
+        <div class="meta"><span>Prelims</span><span>Mains</span><span>Interview</span></div>
+        <button class="go" type="button" data-exam="UPSC">Choose exam <i data-icon="arrow" aria-hidden="true"></i></button>
+      </article>
+
+      <article class="exam-card">
+        <span class="ic"><i data-icon="chart" aria-hidden="true"></i></span>
+        <h3>Banking</h3>
+        <p>IBPS &amp; SBI recruitment</p>
+        <div class="meta"><span>PO</span><span>Clerk</span><span>SO</span><span>RBI</span></div>
+        <button class="go" type="button" data-exam="Banking">Choose exam <i data-icon="arrow" aria-hidden="true"></i></button>
+      </article>
+
+      <article class="exam-card">
+        <span class="ic"><i data-icon="clock" aria-hidden="true"></i></span>
+        <h3>Railways</h3>
+        <p>RRB recruitment exams</p>
+        <div class="meta"><span>NTPC</span><span>Group D</span><span>ALP</span><span>JE</span></div>
+        <button class="go" type="button" data-exam="Railways">Choose exam <i data-icon="arrow" aria-hidden="true"></i></button>
+      </article>
+
+      <article class="exam-card">
+        <span class="ic"><i data-icon="flag" aria-hidden="true"></i></span>
+        <h3>State PSC</h3>
+        <p>State Public Service Commissions</p>
+        <div class="meta"><span>Prelims</span><span>Mains</span><span>Interview</span></div>
+        <button class="go" type="button" data-exam="State PSC">Choose exam <i data-icon="arrow" aria-hidden="true"></i></button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD GRID ================= -->
+  <section class="grid" id="dashboard">
+
+    <!-- Achieved So Far -->
+    <article class="card" aria-labelledby="progressTitle">
+      <span class="label">01 / Progress tracker</span>
+      <h2 id="progressTitle">Achieved So Far</h2>
+      <p class="muted">Your study progress, accuracy and activity — all in one glance.</p>
+
+      <div class="inner tint">
+        <div class="row-between">
+          <strong id="pctLabel">Overall syllabus completion</strong>
+          <span id="pct" class="dash">&mdash;</span>
+        </div>
+        <div class="bar" id="barFillWrap"
+             role="progressbar"
+             aria-labelledby="pctLabel"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="bar-fill" id="barFill"></div>
+        </div>
+        <p class="small" id="barMsg" aria-live="polite">Choose a target exam to start tracking.</p>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="inner activity">
+        <div class="row-between">
+          <strong>Study activity</strong>
+          <span class="pill">Last 7 days</span>
+        </div>
+        <div class="chart" id="chart" role="img"
+             aria-label="Bar chart of study activity over the last 7 days"></div>
+        <div class="days" id="days"></div>
+      </div>
+    </article>
+
+    <div class="col">
+      <!-- My Aim – My Dream -->
+      <article class="card" aria-labelledby="goalsTitle">
+        <span class="label">02 / Goal planner</span>
+        <div class="row-between">
+          <h2 id="goalsTitle">My Aim &ndash; My Dream</h2>
+          <button class="edit" id="editGoals" type="button">
+            <i data-icon="pen" aria-hidden="true"></i>Edit goals
+          </button>
+        </div>
+        <ul class="goals" id="goals"></ul>
+      </article>
+
+      <!-- Quote of the day -->
+      <article class="card quote" aria-labelledby="quoteTitle">
+        <span class="label">03 / Quote of the day</span>
+        <i class="spark" data-icon="spark" aria-hidden="true"></i>
+        <h3 id="quoteTitle">A Little Motivation for Today</h3>
+        <blockquote id="quote"></blockquote>
+        <p class="small">A new quote each day &middot; includes Bhagavad Gita wisdom</p>
+        <button class="edit quote-refresh" id="refreshQuote" type="button">
+          <i data-icon="spark" aria-hidden="true"></i>New quote
+        </button>
+      </article>
+    </div>
+  </section>
+
+  
+<!-- ================= FRIEND ARENA ================= -->
+<section class="section arena-section" id="friendArena" aria-labelledby="arenaTitle">
+
+  <div class="section-head">
+    <div>
+      <span class="label">Multiplayer</span>
+      <h2 id="arenaTitle">Friend Arena</h2>
+      <p class="muted">
+        Challenge friends to live quizzes across government exam subjects.
+      </p>
+    </div>
+    <span class="pill" id="arenaStatus">Ready to play</span>
+  </div>
+
+  <!-- Lobby: Create or Join -->
+  <div class="arena-lobby" id="arenaLobby">
+
+    <!-- Create Room -->
+    <article class="arena-card">
+      <span class="label">Start a match</span>
+      <h3>Create a private room</h3>
+      <p class="muted small">
+        Pick a subject and invite your friends.
+      </p>
+
+      <label class="arena-field">
+        <select id="arenaSubject">
+          <option value="Reasoning">Reasoning</option>
+          <option value="Quantitative Aptitude">Quantitative Aptitude</option>
+          <option value="English">English</option>
+          <option value="General Awareness">General Awareness</option>
+        </select>
+      </label>
+
+      <button class="btn-primary" id="createRoomBtn" type="button">
+        Create room
+        <i data-icon="arrow" aria-hidden="true"></i>
+      </button>
+    </article>
+
+    <!-- Join Room -->
+    <article class="arena-card">
+      <span class="label">Join a match</span>
+      <h3>Enter a room code</h3>
+      <p class="muted small">
+        Enter the six-character code shared by your friend.
+      </p>
+
+      <label class="arena-field">
+        <input
+          type="text"
+          id="joinCodeInput"
+          placeholder="Enter room code"
+          maxlength="6"
+          autocomplete="off"
+        />
+      </label>
+
+      <button class="btn-primary" id="joinRoomBtn" type="button">
+        Join room
+      </button>
+    </article>
+
+  </div>
+
+  <!-- Room View: Outside the hidden lobby -->
+  <div class="arena-room" id="arenaRoom" hidden>
+
+    <div class="arena-room-head">
+      <div>
+        <span class="label">Room code</span>
+
+        <div class="arena-code-row">
+          <code class="arena-code" id="roomCodeDisplay">------</code>
+          <span class="pill" id="roomSubjectDisplay">SSC CHSL</span>
+        </div>
+      </div>
+
+      <div class="arena-room-actions">
+        <button class="edit" id="copyInviteBtn" type="button">
+          <i data-icon="file" aria-hidden="true"></i>
+          Copy invite link
+        </button>
+
+        <button class="edit" id="leaveRoomBtn" type="button">
+          Leave room
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="arena-players"
+      id="arenaPlayers"
+      aria-live="polite">
+    </div>
+
+    
+<div class="arena-stage" id="arenaStage" aria-live="polite">
+
+  <div id="arenaWaiting">
+    <h3>Waiting for players</h3>
+    <p class="muted">
+      Share your room code and wait for your friends.
+    </p>
+
+    <button
+      class="btn-primary"
+      id="startArenaQuizBtn"
+      type="button">
+      Start Quiz
+    </button>
+  </div>
+
+  <div id="arenaQuizContent" hidden>
+    <div id="arenaQuestionProgress"></div>
+    <div id="arenaQuestionText"></div>
+    <div id="arenaOptions"></div>
+    <button
+      class="btn-primary"
+      id="nextArenaQuestionBtn"
+      type="button"
+      hidden>
+      Next Question
+    </button>
+  </div>
+
+  <div id="arenaLeaderboard" hidden>
+    <h3>Live Leaderboard</h3>
+    <div id="arenaLeaderboardList"></div>
+  </div>
+
+</div>
+
+  </div>
+
+</section>
+
+
+  <!-- ================= DAILY GOALS ================= -->
+  <section class="section" id="daily" aria-labelledby="dailyTitle">
+    <div class="section-head">
+      <div>
+        <span class="label">Today&rsquo;s plan</span>
+        <h2 id="dailyTitle">Daily goals</h2>
+        <p class="muted">Small consistent steps build big results. Tick off your goals as you go.</p>
+      </div>
+      <span class="pill">Resets each day</span>
+    </div>
+
+    <div class="daily-goals">
+      <label class="daily-goal">
+        <input type="checkbox" data-goal="chapters">
+        <i data-icon="book" aria-hidden="true"></i>
+        Complete 2 chapters
+      </label>
+      <label class="daily-goal">
+        <input type="checkbox" data-goal="quiz">
+        <i data-icon="bolt" aria-hidden="true"></i>
+        Take 1 quiz
+      </label>
+      <label class="daily-goal">
+        <input type="checkbox" data-goal="revise">
+        <i data-icon="check" aria-hidden="true"></i>
+        Revise yesterday&rsquo;s notes
+      </label>
+      <label class="daily-goal">
+        <input type="checkbox" data-goal="ca">
+        <i data-icon="clock" aria-hidden="true"></i>
+        30 min current affairs
+      </label>
+    </div>
+  </section>
+
+
+  <!-- ================= QUIZ HISTORY ================= -->
+  <section class="section" id="quizHistory" aria-labelledby="quizHistoryTitle">
+
+    <div class="section-head">
+      <div>
+        <span class="label">Your performance</span>
+        <h2 id="quizHistoryTitle">Quiz History</h2>
+        <p class="muted">
+          Review your previous quiz attempts and track your progress.
+        </p>
+      </div>
+
+      <button class="edit" id="refreshQuizHistoryBtn" type="button">
+        Refresh History
+      </button>
+    </div>
+
+    <p id="quizHistoryMessage" class="small" role="status">
+      Loading your quiz history...
+    </p>
+
+    <div id="quizHistoryList"></div>
+
+  </section>
+   
+  <!-- SUBJECT-WISE PERFORMANCE -->
+<section class="section" id="subjectAnalytics">
+    <div class="section-head">
+        <div>
+            <span class="label">Performance analysis</span>
+            <h2>Accuracy by Subject</h2>
+            <p class="muted">
+                Track your performance in each subject.
+            </p>
+        </div>
+    </div>
+
+    <p id="subjectAnalyticsMessage" class="small">
+        Loading subject performance...
+    </p>
+
+    <div id="subjectAccuracyList"></div>
+</section>
+
+<!-- RECENT PERFORMANCE -->
+<section class="section" id="recentPerformance">
+    <div class="section-head">
+        <div>
+            <span class="label">Your progress</span>
+            <h2>Recent Performance</h2>
+            <p class="muted">
+                See how your quiz performance changes over time.
+            </p>
+        </div>
+    </div>
+
+    <p id="performanceMessage" class="small">
+        Loading performance...
+    </p>
+
+    <div class="inner tint">
+        <canvas
+            id="performanceChart"
+            height="220"
+            aria-label="Recent quiz performance chart">
+        </canvas>
+    </div>
+</section>
+
+  <!-- ================= JUMP BACK IN ================= -->
+  <h3 class="jump">Jump back in</h3>
+  <section class="jump-row" aria-label="Quick links">
+    <button class="link-card" type="button" data-go="syllabus">
+      <i data-icon="book" aria-hidden="true"></i>View syllabus
+      <em data-icon="chev" aria-hidden="true"></em>
+    </button>
+    <button class="link-card" type="button" data-go="practice">
+      <i data-icon="bolt" aria-hidden="true"></i>Start practice quiz
+      <em data-icon="chev" aria-hidden="true"></em>
+    </button>
+    <button class="link-card" type="button" data-go="mock test">
+      <i data-icon="doc" aria-hidden="true"></i>Take a mock test
+      <em data-icon="chev" aria-hidden="true"></em>
+    </button>
+    <button class="link-card" type="button" data-go="achievements">
+      <i data-icon="trophy" aria-hidden="true"></i>See achievements
+      <em data-icon="chev" aria-hidden="true"></em>
+    </button>
+  </section>
+
+  <!-- ================= ACHIEVEMENTS ================= -->
+  <section class="section" id="achievements" aria-labelledby="achTitle">
+    <div class="section-head">
+      <div>
+        <span class="label">Milestones</span>
+        <h2 id="achTitle">Achievements</h2>
+        <p class="muted">Earn badges as you study, practise and test your knowledge.</p>
+      </div>
+      <span class="pill">0 of 8 unlocked</span>
+    </div>
+
+    <div class="ach-grid">
+      <article class="ach-card">
+        <span class="ic"><i data-icon="bolt" aria-hidden="true"></i></span>
+        <div><h4>First Quiz</h4><p>Complete your first practice quiz.</p></div>
+      </article>
+      <article class="ach-card locked">
+        <span class="ic"><i data-icon="cal" aria-hidden="true"></i></span>
+        <div><h4>7-Day Streak</h4><p>Study for 7 days in a row.</p></div>
+      </article>
+      <article class="ach-card locked">
+        <span class="ic"><i data-icon="book" aria-hidden="true"></i></span>
+        <div><h4>Topic Master</h4><p>Finish 100 syllabus topics.</p></div>
+      </article>
+      <article class="ach-card locked">
+        <span class="ic"><i data-icon="doc" aria-hidden="true"></i></span>
+        <div><h4>Mock Test Champ</h4><p>Complete 10 full mock tests.</p></div>
+      </article>
+      <article class="ach-card locked">
+        <span class="ic"><i data-icon="target" aria-hidden="true"></i></span>
+        <div><h4>Sharpshooter</h4><p>Reach 80% accuracy in a quiz.</p></div>
+      </article>
+      <article class="ach-card locked">
+        <span class="ic"><i data-icon="trophy" aria-hidden="true"></i></span>
+        <div><h4>Top 10</h4><p>Rank in the top 10 of the arena.</p></div>
+      </article>
+      <article class="ach-card locked">
+        <span class="ic"><i data-icon="user" aria-hidden="true"></i></span>
+        <div><h4>Arena Rookie</h4><p>Play your first Friend Arena match.</p></div>
+      </article>
+      <article class="ach-card locked">
+        <span class="ic"><i data-icon="trophy" aria-hidden="true"></i></span>
+        <div><h4>Arena Champion</h4><p>Win a Friend Arena match.</p></div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= NAVIGATION ================= -->
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="#" aria-label="Gov Prep Hub — home">
+    <span class="logo" aria-hidden="true"><i data-icon="bank" aria-hidden="true"></i></span>Gov Prep Hub
+  </a>
+  <div class="links" id="navLinks">
+    <a href="#quizHistory">Quiz History</a>
+    <a href="#" class="active" aria-current="page">Home</a>
+    <a href="#exams">Explore Exams</a>
+    <a href="#" data-go="syllabus">Syllabus</a>
+    <a href="#" data-go="practice">Practice</a>
+    <a href="#" data-go="mock test">Mock Tests</a>
+    <a href="#friendArena">Friends Arena</a>
+    <a href="#" data-go="community">Community</a>
+  </div>
+  <div class="profile">
+  <span class="avatar" aria-hidden="true">
+    <i data-icon="user" aria-hidden="true"></i>
+  </span>
+  <div>
+    <b id="profileName">Guest student</b>
+    <small id="profileEmail">Not logged in</small>
+  </div>
+  <button id="logoutBtn" type="button" class="edit">
+    Logout
+  </button>
+</div>
+</nav>
+
+<footer class="foot">
+  <b>Gov Prep Hub</b>
+  <span>Build a study routine that works for you.</span>
+</footer>
+
+<noscript>
+  <p class="noscript">Gov Prep Hub needs JavaScript enabled to show your progress, goals, daily quote and Friend Arena.</p>
+</noscript>
+
+<script src="config.js"></script>
+<script src="https://cdn.socket.io/4.8.4/socket.io.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

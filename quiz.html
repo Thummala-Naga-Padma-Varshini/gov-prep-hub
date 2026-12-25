@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz | Gov Prep Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+<main class="quiz-container">
+
+    <header class="quiz-header">
+        <h1>Gov Prep Hub — Quiz</h1>
+
+        <a href="index.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <!-- Quiz Setup -->
+
+    <section id="quizSetup" class="quiz-card">
+
+        <h2>Start Your Quiz</h2>
+
+        <label for="quizExam">Select Exam</label>
+
+        <select id="quizExam">
+            <option value="SSC CHSL">SSC CHSL</option>
+        </select>
+
+        <label for="quizSubject">Select Subject</label>
+
+        <select id="quizSubject">
+            <option value="">All Subjects</option>
+            <option value="Reasoning">Reasoning</option>
+            <option value="Quantitative Aptitude">
+                Quantitative Aptitude
+            </option>
+            <option value="English">English</option>
+            <option value="General Awareness">
+                General Awareness
+            </option>
+        </select>
+
+                <label for="quizTopic">Chapter / Topic</label>
+
+        <select id="quizTopic">
+            <option value="">All Topics</option>
+        </select>
+
+        <label for="quizType">Quiz Type</label>
+
+        <select id="quizType">
+            <option value="practice">Practice Quiz</option>
+            <option value="chapter-mock">
+                Chapter-wise Mock
+            </option>
+            <option value="full-mock">Full Mock</option>
+        </select>
+
+        <label for="quizDuration">Duration</label>
+
+        <select id="quizDuration">
+            <option value="300">5 Minutes</option>
+            <option value="600">10 Minutes</option>
+            <option value="900">15 Minutes</option>
+            <option value="1800">30 Minutes</option>
+        </select>
+
+        <button id="startQuizBtn" class="quiz-btn">
+            Start Quiz
+        </button>
+
+        <p id="setupMessage" role="status"></p>
+
+    </section>
+
+    <!-- Quiz Interface -->
+
+    <section id="quizArea" class="quiz-card" hidden>
+
+        <div class="quiz-top">
+
+            <h2 id="questionNumber">
+                Question 1
+            </h2>
+
+            <div id="timer" class="quiz-timer">
+                00:00
+            </div>
+
+        </div>
+
+        <div class="quiz-progress">
+            <div id="quizProgressBar"></div>
+        </div>
+
+        <h3 id="questionText"></h3>
+
+        <div id="optionsContainer"></div>
+
+        <div class="quiz-actions">
+
+            <button id="prevBtn" class="quiz-btn">
+                Previous
+            </button>
+
+            <button id="nextBtn" class="quiz-btn">
+                Next
+            </button>
+
+            <button id="submitQuizBtn" class="quiz-btn">
+                Submit Quiz
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Quiz Results -->
+
+    <section id="quizResult" class="quiz-card" hidden>
+
+        <h2>Quiz Result</h2>
+
+        <div id="resultDetails"></div>
+
+        <div id="answerReview"></div>
+
+        <button id="retryQuizBtn" class="quiz-btn">
+            Take Another Quiz
+        </button>
+
+        <a href="index.html" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </section>
+
+</main>
+<script src="config.js"></script>
+<script src="quiz.js"></script>
+
+</body>
+</html>

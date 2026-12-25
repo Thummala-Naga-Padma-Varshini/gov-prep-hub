@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment secrets (NEVER commit these!)
+.env
+.env.*
+!.env.example
+
+# Logs & OS clutter
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local editor/tool files
+.vscode/
+.postman/
+postman/
