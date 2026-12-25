@@ -57,7 +57,7 @@ app.use(helmet());
 app.use(
   cors({
     origin: corsOrigin,
-    methods: ["GET", "POST"],
+    methods: ["GET", "POST", "PUT"],
     credentials: true
   })
 );
