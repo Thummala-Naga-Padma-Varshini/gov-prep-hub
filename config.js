@@ -14,7 +14,7 @@
   // In Phase 7 (Deployment), replace this with your live Render URL (no trailing slash).
   const API_BASE_URL = isLocal
     ? "http://localhost:5000"
-    : "https://YOUR-RENDER-BACKEND-URL.onrender.com";
+    : "https://gov-prep-hub.onrender.com"
 
   window.GPH_CONFIG = {
     API_BASE_URL,
