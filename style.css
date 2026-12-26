@@ -2242,3 +2242,117 @@ i[data-icon] > svg {
 [hidden] {
   display: none !important;
 }
+/* =========================================================
+   ADDITIVE ONLY — paste at the END of your existing style.css
+   Matches Figma starting page empty states + small polish
+   Does NOT replace any existing blocks
+   ========================================================= */
+
+/* ---------- Empty syllabus progress ---------- */
+.inner.tint .bar-fill[style*="width: 0"],
+.inner.tint .bar-fill:not([style]),
+.bar.is-empty .bar-fill {
+  width: 0% !important;
+}
+
+.inner .empty-hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin: 0;
+}
+
+/* ---------- Stat cards empty dash ---------- */
+.stats .stat b:empty::before,
+.stats .stat b.is-empty {
+  content: "—";
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* ---------- Chart empty state (polish existing .chart.is-empty) ---------- */
+.chart.is-empty {
+  min-height: 120px;
+  background: var(--paper-2);
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  border-bottom-style: dashed;
+}
+
+.chart .empty {
+  gap: 8px;
+  padding: 12px;
+}
+
+.chart .empty svg {
+  width: 28px;
+  height: 28px;
+  opacity: 0.55;
+  color: var(--ink-3);
+}
+
+.chart .empty span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ---------- Goals empty list (uses existing :empty::after) ---------- */
+.goals:empty {
+  min-height: 64px;
+}
+
+/* ---------- Jump-back-in section title spacing ---------- */
+.jump {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+/* ---------- Section number label (01 / 02 / 03) ---------- */
+.section-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--emerald-700);
+}
+
+/* ---------- Hero chip + CTA alignment polish ---------- */
+.hero .chip + .cta-row {
+  margin-top: 2px;
+}
+
+.hero .hint {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+/* ---------- Goal planner rows (if using .goals li structure) ---------- */
+.goals li .cap {
+  margin-top: 1px;
+}
+
+/* ---------- Quote card compact when empty quote area ---------- */
+.card.quote blockquote:empty::before {
+  content: "A new quote each day.";
+  color: var(--ink-3);
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* ---------- Link-card icon + arrow alignment ---------- */
+.link-card {
+  min-height: 56px;
+}
+
+/* ---------- Soft empty state for overall progress text ---------- */
+.progress-empty {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin: 0;
+}
+
+/* ---------- Ensure two-column dashboard doesn't collapse oddly ---------- */
+@media (min-width: 1081px) {
+  .grid > .col:first-child {
+    min-width: 0;
+  }
+}
