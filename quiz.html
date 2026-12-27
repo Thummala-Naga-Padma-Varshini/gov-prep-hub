@@ -1,168 +1,97 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#090d1e">
-
     <title>Quiz | Gov Prep Hub</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="quiz.css">
 </head>
 
-<body class="quiz-page">
-
-<div class="ambient ambient-one"></div>
-<div class="ambient ambient-two"></div>
-<div class="ambient ambient-three"></div>
+<body>
 
 <main class="quiz-container">
 
-    <!-- HEADER -->
-
     <header class="quiz-header">
-        <div class="brand-area">
-            <div class="brand-icon">G</div>
-            <div>
-                <h1>Gov Prep Hub</h1>
-                <span>Smart Learning • Better Results</span>
-            </div>
-        </div>
+        <h1>Gov Prep Hub — Quiz</h1>
 
         <a href="index.html" class="back-link">
-            <span>←</span> Back to Dashboard
+            ← Back to Dashboard
         </a>
     </header>
 
+    <!-- Quiz Setup -->
 
-    <!-- INTRODUCTION -->
+    <section id="quizSetup" class="quiz-card">
 
-    <section class="quiz-intro">
-        <span class="intro-tag">✦ YOUR LEARNING JOURNEY</span>
+        <h2>Start Your Quiz</h2>
 
-        <h2>
-            Challenge Yourself.
-            <span>Improve Every Day.</span>
-        </h2>
+        <label for="quizExam">Select Exam</label>
 
-        <p>
-            Practice smarter, track your progress and get one
-            step closer to your dream government job.
-        </p>
-    </section>
+        <select id="quizExam">
+            <option value="SSC CHSL">SSC CHSL</option>
+        </select>
 
+        <label for="quizSubject">Select Subject</label>
 
-    <!-- QUIZ SETUP -->
+        <select id="quizSubject">
+            <option value="">All Subjects</option>
+            <option value="Reasoning">Reasoning</option>
+            <option value="Quantitative Aptitude">
+                Quantitative Aptitude
+            </option>
+            <option value="English">English</option>
+            <option value="General Awareness">
+                General Awareness
+            </option>
+        </select>
 
-    <section id="quizSetup" class="quiz-card setup-card">
+        <label for="quizTopic">Chapter / Topic</label>
 
-        <div class="card-heading">
-            <div class="heading-icon">✧</div>
+        <select id="quizTopic">
+            <option value="">All Topics</option>
+        </select>
 
-            <div>
-                <h2>Configure Your Quiz</h2>
-                <p>Customize your learning experience</p>
-            </div>
-        </div>
+        <label for="quizType">Quiz Type</label>
 
-        <div class="setup-grid">
+        <select id="quizType">
+            <option value="practice">Practice Quiz</option>
+            <option value="chapter-mock">
+                Chapter-wise Mock
+            </option>
+            <option value="full-mock">Full Mock</option>
+        </select>
 
-            <div class="form-group">
-                <label for="quizExam">EXAM</label>
+        <label for="quizDuration">Duration</label>
 
-                <select id="quizExam">
-                    <option value="SSC CHSL">SSC CHSL</option>
-                </select>
-            </div>
+        <select id="quizDuration">
+            <option value="300">5 Minutes</option>
+            <option value="600">10 Minutes</option>
+            <option value="900">15 Minutes</option>
+            <option value="1800">30 Minutes</option>
+        </select>
 
-            <div class="form-group">
-                <label for="quizSubject">SUBJECT</label>
-
-                <select id="quizSubject">
-                    <option value="">All Subjects</option>
-                    <option value="Reasoning">Reasoning</option>
-                    <option value="Quantitative Aptitude">
-                        Quantitative Aptitude
-                    </option>
-                    <option value="English">English</option>
-                    <option value="General Awareness">
-                        General Awareness
-                    </option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="quizTopic">CHAPTER / TOPIC</label>
-
-                <select id="quizTopic">
-                    <option value="">All Topics</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="quizType">QUIZ TYPE</label>
-
-                <select id="quizType">
-                    <option value="practice">Practice Quiz</option>
-                    <option value="chapter-mock">
-                        Chapter-wise Mock
-                    </option>
-                    <option value="full-mock">Full Mock</option>
-                </select>
-            </div>
-
-            <div class="form-group duration-group">
-                <label for="quizDuration">DURATION</label>
-
-                <select id="quizDuration">
-                    <option value="300">5 Minutes</option>
-                    <option value="600">10 Minutes</option>
-                    <option value="900">15 Minutes</option>
-                    <option value="1800">30 Minutes</option>
-                </select>
-            </div>
-
-        </div>
-
-        <div class="setup-footer">
-
-            <div class="setup-note">
-                <span>◷</span>
-                <p>Stay focused. Every question counts!</p>
-            </div>
-
-            <button id="startQuizBtn" class="quiz-btn primary-btn">
-                Start Quiz <span>→</span>
-            </button>
-
-        </div>
+        <button id="startQuizBtn" class="quiz-btn">
+            Start Quiz
+        </button>
 
         <p id="setupMessage" role="status"></p>
 
     </section>
 
+    <!-- Quiz Interface -->
 
-    <!-- QUIZ INTERFACE -->
-
-    <section id="quizArea" class="quiz-card question-card" hidden>
+    <section id="quizArea" class="quiz-card" hidden>
 
         <div class="quiz-top">
 
-            <div>
-                <span class="section-label">YOUR QUIZ SESSION</span>
-                <h2 id="questionNumber">Question 1</h2>
-            </div>
+            <h2 id="questionNumber">
+                Question 1
+            </h2>
 
             <div id="timer" class="quiz-timer">
                 00:00
@@ -174,73 +103,56 @@
             <div id="quizProgressBar"></div>
         </div>
 
-        <div class="question-content">
-            <span class="question-label">QUESTION</span>
+        <h3 id="questionText"></h3>
 
-            <h3 id="questionText"></h3>
-
-            <div id="optionsContainer"></div>
-        </div>
+        <div id="optionsContainer"></div>
 
         <div class="quiz-actions">
 
-            <button id="prevBtn" class="quiz-btn secondary-btn">
-                ← Previous
+            <button id="prevBtn" class="quiz-btn">
+                Previous
             </button>
 
-            <button id="nextBtn" class="quiz-btn primary-btn">
-                Next →
+            <button id="nextBtn" class="quiz-btn">
+                Next
             </button>
 
-            <button id="submitQuizBtn" class="quiz-btn submit-btn">
-                Submit Quiz ✓
+            <button id="submitQuizBtn" class="quiz-btn">
+                Submit Quiz
             </button>
 
         </div>
 
     </section>
 
+    <!-- Quiz Results -->
 
-    <!-- QUIZ RESULTS -->
+    <section id="quizResult" class="quiz-card" hidden>
 
-    <section id="quizResult" class="quiz-card result-card" hidden>
-
-        <div class="result-icon">🏆</div>
-
-        <span class="intro-tag">SESSION COMPLETED</span>
-
-        <h2>Quiz Completed!</h2>
-
-        <p class="result-subtitle">
-            Every attempt is progress. Keep learning!
-        </p>
+        <h2>Quiz Result</h2>
 
         <div id="resultDetails"></div>
 
         <div id="answerReview"></div>
 
-        <div class="result-actions">
+        <button id="retryQuizBtn" class="quiz-btn">
+            Take Another Quiz
+        </button>
 
-            <button id="retryQuizBtn" class="quiz-btn primary-btn">
-                ↻ Take Another Quiz
-            </button>
-
-            <a href="index.html" class="back-link">
-                ← Back to Dashboard
-            </a>
-
-        </div>
+        <a href="index.html" class="back-link">
+            Back to Dashboard
+        </a>
 
     </section>
 
-    <footer class="quiz-footer">
-        <p>Made for your success · Gov Prep Hub</p>
-    </footer>
-
 </main>
 
+<!-- Existing JavaScript files -->
 <script src="config.js"></script>
 <script src="quiz.js"></script>
+
+<!-- Custom dropdown functionality -->
+<script src="quiz-dropdown.js"></script>
 
 </body>
 </html>
