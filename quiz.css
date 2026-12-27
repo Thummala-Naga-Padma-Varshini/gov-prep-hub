@@ -814,3 +814,59 @@ select:focus-visible {
         font-size: 13px;
     }
 }
+/* ===== NEW DROPDOWN STYLE ===== */
+
+/* Normal <select> */
+.quiz-page .form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 56px;
+    padding: 0 46px 0 18px;
+    border: 1.5px solid rgba(139,124,255,0.35);
+    border-radius: 16px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23a99aff' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E")
+        no-repeat right 18px center,
+        linear-gradient(135deg, #1d2447, #151b34);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Custom .gph-select dropdown */
+.quiz-page .gph-select__trigger {
+    min-height: 56px;
+    padding: 0 18px;
+    border: 1.5px solid rgba(139,124,255,0.35);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1d2447, #151b34);
+    color: #f4f6ff;
+    font-weight: 600;
+}
+
+.quiz-page .gph-select__trigger:hover,
+.quiz-page .gph-select__trigger:focus-visible,
+.quiz-page .form-group select:hover,
+.quiz-page .form-group select:focus {
+    border-color: #8b7cff;
+    box-shadow: 0 0 0 4px rgba(139,124,255,0.18);
+}
+
+.quiz-page .gph-select__menu {
+    padding: 8px;
+    border: 1px solid rgba(139,124,255,0.35);
+    border-radius: 16px;
+    background: #141a33;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+}
+
+.quiz-page .gph-select__option {
+    padding: 13px 14px;
+    border-radius: 10px;
+    color: #d0d6ed;
+}
+
+.quiz-page .gph-select__option:hover,
+.quiz-page .gph-select__option[aria-selected="true"] {
+    background: linear-gradient(110deg, #806aff, #4b9fff);
+    color: #fff;
+}
