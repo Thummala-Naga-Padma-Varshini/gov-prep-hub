@@ -2242,3 +2242,189 @@ i[data-icon] > svg {
 [hidden] {
   display: none !important;
 }
+/* ==========================================
+   GOV PREP HUB — PREMIUM ANIMATIONS
+   ========================================== */
+
+/* 1. Hero content entrance */
+
+@keyframes gphFadeUp {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.hero-text > .eyebrow {
+  animation: gphFadeUp .65s .08s both;
+}
+
+.hero-text > h1 {
+  animation: gphFadeUp .7s .18s both;
+}
+
+.hero-text > .tagline {
+  animation: gphFadeUp .7s .28s both;
+}
+
+.hero-text > .chip {
+  animation: gphFadeUp .65s .38s both;
+}
+
+.hero-text > .cta-row {
+  animation: gphFadeUp .65s .48s both;
+}
+
+.hero-text > .hero-facts {
+  animation: gphFadeUp .7s .58s both;
+}
+
+/* 2. Government building illustration */
+
+.hero-art {
+  transform-origin: center;
+  animation: gphArtFloat 7s ease-in-out 1s infinite;
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, .15));
+}
+
+@keyframes gphArtFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* 3. Soft hero background glow */
+
+.hero::before {
+  animation: gphGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes gphGlow {
+  from { opacity: .75; }
+  to { opacity: 1; }
+}
+
+/* 4. Exam cards entrance */
+
+.exam-card {
+  animation: gphFadeUp .65s ease-out both;
+}
+
+.exam-card:nth-child(1) { animation-delay: .08s; }
+.exam-card:nth-child(2) { animation-delay: .16s; }
+.exam-card:nth-child(3) { animation-delay: .24s; }
+.exam-card:nth-child(4) { animation-delay: .32s; }
+.exam-card:nth-child(5) { animation-delay: .40s; }
+
+/* 5. Smooth card hover */
+
+.exam-card,
+.arena-card,
+.ach-card,
+.link-card {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+/* 6. Study room entrance */
+
+.arena-card {
+  animation: gphFadeUp .6s ease-out both;
+}
+
+.arena-card:nth-child(2) {
+  animation-delay: .12s;
+}
+
+.arena-player {
+  animation: gphFadeUp .4s ease-out both;
+}
+
+/* 7. Analytics chart animation */
+
+.chart .b {
+  transform-origin: bottom;
+  animation: gphBarRise .8s cubic-bezier(.2,.7,.3,1) both;
+}
+
+@keyframes gphBarRise {
+  from {
+    transform: scaleY(.12);
+    opacity: .45;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* 8. Achievement cards */
+
+.ach-card {
+  animation: gphFadeUp .55s ease-out both;
+}
+
+.ach-card:nth-child(2) { animation-delay: .06s; }
+.ach-card:nth-child(3) { animation-delay: .12s; }
+.ach-card:nth-child(4) { animation-delay: .18s; }
+
+/* 9. Quiz option entrance */
+
+.arena-option {
+  animation: gphFadeUp .35s ease-out both;
+}
+
+/* 10. Scroll reveal */
+
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 20px;
+  transition:
+    opacity .65s ease,
+    translate .65s cubic-bezier(.2,.7,.3,1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 11. Daily goal completion */
+
+.daily-goal:has(input:checked) {
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    color .3s ease;
+}
+
+/* 12. Respect reduced motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text > *,
+  .hero-art,
+  .hero::before,
+  .exam-card,
+  .arena-card,
+  .arena-player,
+  .ach-card,
+  .arena-option,
+  .chart .b {
+    animation: none !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
