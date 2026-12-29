@@ -2428,3 +2428,58 @@ i[data-icon] > svg {
     transition: none;
   }
 }
+/* Gov Prep Hub: performance sections */
+
+/* Each section becomes a clear panel */
+.gph-panel {
+  box-sizing: border-box;
+  max-width: 1400px;
+  margin: 24px auto;
+  padding: 28px 32px;
+  background: #0d1b2e;
+  border: 1px solid #1d3150;
+  border-radius: 16px;
+}
+
+.gph-panel h2 {
+  margin: 4px 0 8px;
+}
+
+/* Friendly empty-state box */
+.gph-empty {
+  margin-top: 20px;
+  padding: 36px 16px;
+  text-align: center;
+  color: #a9bccb;
+  border: 2px dashed #245247;
+  border-radius: 12px;
+  background: #0a1f24;
+}
+
+.gph-empty::before {
+  display: block;
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.gph-history .gph-empty::before  { content: "📝"; }
+.gph-accuracy .gph-empty::before { content: "🎯"; }
+.gph-recent .gph-empty::before   { content: "📈"; }
+
+/* Brighter refresh button */
+.gph-history button {
+  padding: 10px 20px;
+  color: #06131f;
+  background: #2dd4a7;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gph-history button:hover { background: #5eead4; }
+.gph-history button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .gph-panel { margin: 16px 12px; padding: 20px 16px; }
+}
