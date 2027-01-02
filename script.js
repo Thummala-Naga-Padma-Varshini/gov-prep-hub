@@ -1631,7 +1631,21 @@ function bindFriendArena() {
         return;
     }
 
-        const socket = io(window.GPH_CONFIG.API_BASE_URL);
+        const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.replace("auth.html");
+    return;
+}
+
+const socket = io(window.GPH_CONFIG.API_BASE_URL, {
+    auth: { token }
+});
+
+socket.on("connect_error", error => {
+    console.error("Arena connection failed:", error.message);
+    setStatus("Connection failed. Please log in again.");
+});
 
     const status = $("arenaStatus");
     const lobby = $("arenaLobby");
@@ -1658,20 +1672,6 @@ function bindFriendArena() {
 
     function setStatus(message) {
         if (status) status.textContent = message;
-    }
-
-    function getPlayerName() {
-        try {
-            const user = JSON.parse(
-                localStorage.getItem("user") || "{}"
-            );
-
-            return String(user.name || "Student")
-                .trim()
-                .slice(0, 30);
-        } catch {
-            return "Student";
-        }
     }
 
     function renderPlayers(players = []) {
@@ -1930,7 +1930,6 @@ function bindFriendArena() {
             "arena:createRoom",
             {
                 subject,
-                playerName: getPlayerName()
             },
             response => {
                 if (!response?.success) {
@@ -1956,8 +1955,8 @@ function bindFriendArena() {
             .trim()
             .toUpperCase();
 
-        if (!/^[A-Z0-9]{6}$/.test(roomCode)) {
-            setStatus("Enter a valid 6-character room code.");
+        if (!/^[A-F0-9]{8}$/.test(roomCode)) {
+            setStatus("Enter a valid 8-character room code.");
             return;
         }
 
@@ -1967,7 +1966,6 @@ function bindFriendArena() {
             "arena:joinRoom",
             {
                 roomCode,
-                playerName: getPlayerName()
             },
             response => {
                 if (!response?.success) {
@@ -1987,7 +1985,7 @@ function bindFriendArena() {
         event.target.value = event.target.value
             .toUpperCase()
             .replace(/[^A-Z0-9]/g, "")
-            .slice(0, 6);
+            .slice(0, 8);
     });
 
     // COPY INVITE LINK
@@ -2118,7 +2116,7 @@ function bindFriendArena() {
         $("joinCodeInput").value = invitedCode
             .toUpperCase()
             .replace(/[^A-Z0-9]/g, "")
-            .slice(0, 6);
+            .slice(0, 8);
     }
 }
 

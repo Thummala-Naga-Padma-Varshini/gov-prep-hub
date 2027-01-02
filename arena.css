@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Friends Arena — custom stylesheet
+   Load AFTER the Tailwind CDN script + tailwind-config block.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Base
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: "cv11", "ss01";
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keyboard focus that does not fight Tailwind's ring utilities */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid #D0BCFF;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Material Symbols
+   -------------------------------------------------------------------------- */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  flex-shrink: 0;
+}
+
+/* Optional alternative to inline styles for filled icons */
+.material-symbols-outlined.is-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* --------------------------------------------------------------------------
+   3. Visibility helper
+   -------------------------------------------------------------------------- */
+[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Ambient background grid
+   -------------------------------------------------------------------------- */
+.arena-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(160, 120, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 217, 244, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 55% 25%, #000 30%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse at 55% 25%, #000 30%, transparent 82%);
+}
+
+/* --------------------------------------------------------------------------
+   5. Ambient animations
+   -------------------------------------------------------------------------- */
+@keyframes particle-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50%      { transform: translate3d(8px, -16px, 0); opacity: 0.85; }
+}
+
+@keyframes aura-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50%      { transform: scale(1.06); opacity: 0.65; }
+}
+
+.animate-particle-1 { animation: particle-drift 5400ms ease-in-out infinite; }
+.animate-particle-2 { animation: particle-drift 6800ms ease-in-out 1100ms infinite; }
+.animate-aura-pulse  { animation: aura-pulse 5200ms ease-in-out infinite; }
+
+/* --------------------------------------------------------------------------
+   6. Micro-interactions for overlays
+   -------------------------------------------------------------------------- */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#arena-toast:not([hidden]) {
+  animation: toast-in 180ms ease-out both;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#create-room-modal:not([hidden]) > div {
+  animation: modal-in 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* --------------------------------------------------------------------------
+   7. Scrollbars
+   -------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(149, 142, 160, 0.5) transparent;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(149, 142, 160, 0.45);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(208, 188, 255, 0.6);
+  background-clip: content-box;
+}
+
+/* --------------------------------------------------------------------------
+   8. Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .animate-particle-1,
+  .animate-particle-2,
+  .animate-aura-pulse,
+  #arena-toast:not([hidden]),
+  #create-room-modal:not([hidden]) > div {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -133,7 +133,7 @@ async function startQuiz() {
     const topic = $("quizTopic").value.trim();
     const quizType = $("quizType").value;
     const duration = Number($("quizDuration").value);
-    
+
 
     $("setupMessage").textContent = "";
     $("startQuizBtn").disabled = true;
@@ -196,6 +196,7 @@ async function startQuiz() {
 
 /* ---------- Display Question ---------- */
 
+
 function showQuestion() {
     const question = questions[currentIndex];
 
@@ -204,27 +205,40 @@ function showQuestion() {
 
     $("questionText").textContent = question.question;
 
-    $("optionsContainer").replaceChildren();
+    const container = $("optionsContainer");
+    container.replaceChildren();
 
     question.options.forEach((option, index) => {
         const label = document.createElement("label");
-        const radio = document.createElement("input");
-        const text = document.createElement("span");
+        label.className = "quiz-option";
 
+        const radio = document.createElement("input");
         radio.type = "radio";
         radio.name = "quizAnswer";
         radio.value = index;
+        radio.className = "quiz-radio";
 
         radio.checked = answers[currentIndex] === index;
 
-        radio.addEventListener("change", () => {
-            answers[currentIndex] = index;
-        });
-
+        const text = document.createElement("span");
+        text.className = "option-text";
         text.textContent = option;
 
+        if (radio.checked) {
+            label.classList.add("selected");
+        }
+
+        radio.addEventListener("change", () => {
+            answers[currentIndex] = index;
+
+            container.querySelectorAll(".quiz-option")
+                .forEach(item => item.classList.remove("selected"));
+
+            label.classList.add("selected");
+        });
+
         label.append(radio, text);
-        $("optionsContainer").appendChild(label);
+        container.appendChild(label);
     });
 
     $("prevBtn").disabled = currentIndex === 0;
@@ -236,7 +250,17 @@ function showQuestion() {
         ((currentIndex + 1) / questions.length) * 100;
 
     $("quizProgressBar").style.width = `${progress}%`;
+
+    // Smooth question transition
+    const content = document.querySelector(".question-content");
+
+    if (content) {
+        content.classList.remove("question-enter");
+        void content.offsetWidth;
+        content.classList.add("question-enter");
+    }
 }
+
 
 /* ---------- Navigation ---------- */
 
@@ -264,6 +288,7 @@ function startTimer() {
     timerInterval = setInterval(updateTimer, 1000);
 }
 
+
 function updateTimer() {
     const remaining = Math.max(
         0,
@@ -273,15 +298,21 @@ function updateTimer() {
     const minutes = Math.floor(remaining / 60);
     const seconds = remaining % 60;
 
-    $("timer").textContent =
+    const timer = $("timer");
+
+    timer.textContent =
         `${String(minutes).padStart(2, "0")}:` +
         `${String(seconds).padStart(2, "0")}`;
+
+    // Visual warning during the final minute
+    timer.classList.toggle("timer-warning", remaining <= 60);
 
     if (remaining <= 0) {
         clearInterval(timerInterval);
         submitQuiz();
     }
 }
+
 
 /* ---------- Submit Quiz ---------- */
 
@@ -398,11 +429,22 @@ function showResult(data) {
         ["Time Taken", `${result.timeTaken} seconds`]
     ];
 
-    stats.forEach(([label, value]) => {
-        const p = document.createElement("p");
-        p.textContent = `${label}: ${value}`;
-        $("resultDetails").appendChild(p);
-    });
+
+stats.forEach(([label, value]) => {
+    const card = document.createElement("div");
+
+    card.className = "result-stat";
+
+    const heading = document.createElement("span");
+    heading.textContent = label;
+
+    const resultValue = document.createElement("strong");
+    resultValue.textContent = value;
+
+    card.append(heading, resultValue);
+
+    $("resultDetails").appendChild(card);
+});
 
     $("answerReview").replaceChildren();
 

@@ -219,20 +219,20 @@
     </div>
   </section>
 
-  
-<!-- ================= FRIEND ARENA ================= -->
+  <!-- ================= FRIEND ARENA ================= -->
 <section class="section arena-section" id="friendArena" aria-labelledby="arenaTitle">
 
   <div class="section-head">
     <div>
       <span class="label">Multiplayer</span>
       <h2 id="arenaTitle">Friend Arena</h2>
-      <p class="muted">
-        Challenge friends to live quizzes across government exam subjects.
-      </p>
+      <p class="muted">Challenge friends to live quizzes across government exam subjects.</p>
     </div>
     <span class="pill" id="arenaStatus">Ready to play</span>
   </div>
+
+  <!-- Live Synced Room Card (appears when a room is hosted/joined in friend-arena.html) -->
+  <div id="syncedArenaRooms" hidden style="margin-bottom:16px;"></div>
 
   <!-- Lobby: Create or Join -->
   <div class="arena-lobby" id="arenaLobby">
@@ -241,9 +241,7 @@
     <article class="arena-card">
       <span class="label">Start a match</span>
       <h3>Create a private room</h3>
-      <p class="muted small">
-        Pick a subject and invite your friends.
-      </p>
+      <p class="muted small">Pick a subject and invite your friends.</p>
 
       <label class="arena-field">
         <select id="arenaSubject">
@@ -254,7 +252,7 @@
         </select>
       </label>
 
-      <button class="btn-primary" id="createRoomBtn" type="button">
+      <button class="btn-primary" id="launch-arena-btn" type="button">
         Create room
         <i data-icon="arrow" aria-hidden="true"></i>
       </button>
@@ -264,18 +262,10 @@
     <article class="arena-card">
       <span class="label">Join a match</span>
       <h3>Enter a room code</h3>
-      <p class="muted small">
-        Enter the six-character code shared by your friend.
-      </p>
+      <p class="muted small">Enter the six-character code shared by your friend.</p>
 
       <label class="arena-field">
-        <input
-          type="text"
-          id="joinCodeInput"
-          placeholder="Enter room code"
-          maxlength="6"
-          autocomplete="off"
-        />
+        <input type="text" id="joinCodeInput" placeholder="Enter room code" maxlength="8" autocomplete="off" />
       </label>
 
       <button class="btn-primary" id="joinRoomBtn" type="button">
@@ -285,78 +275,24 @@
 
   </div>
 
-  <!-- Room View: Outside the hidden lobby -->
+  <!-- Inline Room View (kept hidden, controlled by ArenaBridge if needed) -->
   <div class="arena-room" id="arenaRoom" hidden>
-
     <div class="arena-room-head">
       <div>
         <span class="label">Room code</span>
-
         <div class="arena-code-row">
           <code class="arena-code" id="roomCodeDisplay">------</code>
-          <span class="pill" id="roomSubjectDisplay">SSC CHSL</span>
+          <span class="pill" id="roomSubjectDisplay">Reasoning</span>
         </div>
       </div>
-
       <div class="arena-room-actions">
-        <button class="edit" id="copyInviteBtn" type="button">
-          <i data-icon="file" aria-hidden="true"></i>
-          Copy invite link
-        </button>
-
-        <button class="edit" id="leaveRoomBtn" type="button">
-          Leave room
-        </button>
+        <button class="edit" id="copyInviteBtn" type="button"><i data-icon="file" aria-hidden="true"></i>Copy invite link</button>
+        <button class="edit" id="leaveRoomBtn" type="button">Leave room</button>
       </div>
     </div>
-
-    <div
-      class="arena-players"
-      id="arenaPlayers"
-      aria-live="polite">
-    </div>
-
-    
-<div class="arena-stage" id="arenaStage" aria-live="polite">
-
-  <div id="arenaWaiting">
-    <h3>Waiting for players</h3>
-    <p class="muted">
-      Share your room code and wait for your friends.
-    </p>
-
-    <button
-      class="btn-primary"
-      id="startArenaQuizBtn"
-      type="button">
-      Start Quiz
-    </button>
-  </div>
-
-  <div id="arenaQuizContent" hidden>
-    <div id="arenaQuestionProgress"></div>
-    <div id="arenaQuestionText"></div>
-    <div id="arenaOptions"></div>
-    <button
-      class="btn-primary"
-      id="nextArenaQuestionBtn"
-      type="button"
-      hidden>
-      Next Question
-    </button>
-  </div>
-
-  <div id="arenaLeaderboard" hidden>
-    <h3>Live Leaderboard</h3>
-    <div id="arenaLeaderboardList"></div>
-  </div>
-
-</div>
-
   </div>
 
 </section>
-
 
   <!-- ================= DAILY GOALS ================= -->
   <section class="section" id="daily" aria-labelledby="dailyTitle">
@@ -545,7 +481,7 @@
     <a href="#" data-go="syllabus">Syllabus</a>
     <a href="#" data-go="practice">Practice</a>
     <a href="#" data-go="mock test">Mock Tests</a>
-    <a href="#friendArena">Friends Arena</a>
+    <a href="friend-arena.html">Friends Arena</a>
     <a href="#" data-go="community">Community</a>
   </div>
   <div class="profile">
@@ -573,6 +509,170 @@
 
 <script src="config.js"></script>
 <script src="https://cdn.socket.io/4.8.4/socket.io.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="arena-bridge.js"></script>
 <script src="script.js"></script>
+
+<script>
+  (function () {
+    'use strict';
+
+    var launchBtn   = document.getElementById('launch-arena-btn');
+    var joinBtn     = document.getElementById('joinRoomBtn');
+    var joinInput   = document.getElementById('joinCodeInput');
+    var subjectSel  = document.getElementById('arenaSubject');
+    var statusEl    = document.getElementById('arenaStatus');
+    var syncedWrap  = document.getElementById('syncedArenaRooms');
+    var arenaRoom   = document.getElementById('arenaRoom');
+    var roomCodeEl  = document.getElementById('roomCodeDisplay');
+    var roomSubjEl  = document.getElementById('roomSubjectDisplay');
+    var leaveBtn    = document.getElementById('leaveRoomBtn');
+    var copyBtn     = document.getElementById('copyInviteBtn');
+
+    function getSubject() {
+      return subjectSel ? subjectSel.value : 'Reasoning';
+    }
+
+    /* 1. Render active room synced from friend-arena.html */
+    function renderSyncedRoom(state) {
+      if (!syncedWrap) return;
+
+      if (!state || !state.roomCode) {
+        syncedWrap.hidden = true;
+        syncedWrap.innerHTML = '';
+        if (arenaRoom) arenaRoom.hidden = true;
+        if (statusEl) statusEl.textContent = 'Ready to play';
+        return;
+      }
+
+      var code = state.roomCode;
+      var subject = state.subject || getSubject();
+      var players = state.players || [];
+      var isConnected = !!state.connected && players.length >= 2;
+
+      if (statusEl) {
+        statusEl.textContent = isConnected
+          ? 'Connected · ' + code + ' · ' + players.length + ' players'
+          : 'Room ' + code + ' · ' + (state.status || 'Waiting');
+      }
+
+      syncedWrap.hidden = false;
+      syncedWrap.innerHTML =
+        '<article class="arena-card" style="border-color: rgba(52,211,153,0.45);">' +
+          '<div class="row-between">' +
+            '<span class="label">Friend Arena · Live Room</span>' +
+            '<span class="pill">' + (isConnected ? 'Connected' : (state.status || 'Waiting')) + '</span>' +
+          '</div>' +
+          '<h3>' + subject + ' · <code>' + code + '</code></h3>' +
+          '<p class="muted small">Players: ' + (players.length ? players.map(function (p) { return p.name || 'Player'; }).join(', ') : '1') + '</p>' +
+          '<div class="row-between" style="margin-top:10px; gap:8px; flex-wrap:wrap;">' +
+            '<button class="btn-primary" type="button" id="homeOpenArenaBtn">Open Friend Arena</button>' +
+            '<button class="edit" type="button" id="homeLeaveArenaBtn">Leave room</button>' +
+          '</div>' +
+        '</article>';
+
+      var openArenaBtn = document.getElementById('homeOpenArenaBtn');
+      if (openArenaBtn) {
+        openArenaBtn.addEventListener('click', function () {
+          window.ArenaBridge.openArena({ subject: subject, joinCode: code });
+        });
+      }
+
+      var leaveArenaBtn = document.getElementById('homeLeaveArenaBtn');
+      if (leaveArenaBtn) {
+        leaveArenaBtn.addEventListener('click', function () {
+          if (window.ArenaBridge && typeof window.ArenaBridge.leaveRoom === 'function') {
+            window.ArenaBridge.leaveRoom();
+          } else if (window.ArenaBridge) {
+            window.ArenaBridge.clearState();
+          }
+        });
+      }
+    }
+
+    if (window.ArenaBridge) {
+      window.ArenaBridge.onChange(renderSyncedRoom);
+      renderSyncedRoom(window.ArenaBridge.readState());
+    }
+
+    /* 2. Home -> Friend Arena (Create room) */
+    if (launchBtn) {
+      launchBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        if (!window.ArenaBridge) {
+          window.location.href = 'friend-arena.html?view=app&create=1&subject=' + encodeURIComponent(getSubject());
+          return;
+        }
+
+        // Navigate directly to App Shell view & auto-create room
+        window.ArenaBridge.openArena({
+          subject: getSubject(),
+          create: true
+        });
+      }, true);
+    }
+
+    /* 3. Home -> Friend Arena (Join room) */
+    function handleHomeJoin() {
+      var code = joinInput ? joinInput.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0,8) : '';
+      if (code.length !== 8) {
+        if (joinInput) joinInput.focus();
+        if (statusEl) statusEl.textContent = 'Enter a 6-character code';
+        return;
+      }
+
+      if (!window.ArenaBridge) {
+        window.location.href = 'friend-arena.html?view=app&join=' + encodeURIComponent(code) + '&subject=' + encodeURIComponent(getSubject());
+        return;
+      }
+
+      window.ArenaBridge.openArena({
+        subject: getSubject(),
+        joinCode: code
+      });
+    }
+
+    if (joinBtn) {
+      joinBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        handleHomeJoin();
+      }, true);
+    }
+
+    if (joinInput) {
+      joinInput.addEventListener('input', function () {
+        joinInput.value = joinInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      });
+      joinInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleHomeJoin();
+        }
+      });
+    }
+
+    /* 4. Inline room helpers if open */
+    if (leaveBtn) {
+      leaveBtn.addEventListener('click', function () {
+        if (window.ArenaBridge && typeof window.ArenaBridge.leaveRoom === 'function') {
+          window.ArenaBridge.leaveRoom();
+        }
+        if (arenaRoom) arenaRoom.hidden = true;
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var code = roomCodeEl ? roomCodeEl.textContent.trim() : '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('http://localhost:8080/friend-arena.html?view=app&join=' + code).catch(function () {});
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>

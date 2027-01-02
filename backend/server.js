@@ -18,6 +18,7 @@ const connectDB = require("./config/db");
 const userRoutes = require("./routes/userRoutes");
 const quizRoutes = require("./routes/quizRoutes");
 const registerArenaSocket = require("./socket/arenaSocket");
+const friendRoutes = require("./routes/friendRoutes");
 
 // ---------- App Configuration ----------
 const app = express();
@@ -130,6 +131,8 @@ app.use("/api/users/login", authLimiter);
 app.use("/api/users/register", authLimiter);
 app.use("/api/users", userRoutes);
 app.use("/api/quiz", quizRoutes);
+app.use("/api/arena", require("./routes/arenaRoutes"));
+app.use("/api/friends", friendRoutes);
 
 // ---------- User API Test ----------
 app.get("/api/users", (req, res) => {
@@ -167,8 +170,12 @@ app.use((err, req, res, next) => {
   });
 });
 
+
 // ---------- HTTP and Socket.IO ----------
 const httpServer = http.createServer(app);
+
+const jwt = require("jsonwebtoken");
+const User = require("./models/User");
 
 const io = new Server(httpServer, {
   cors: {
@@ -178,8 +185,37 @@ const io = new Server(httpServer, {
   }
 });
 
+// ---------- Socket.IO Authentication ----------
+io.use(async (socket, next) => {
+  try {
+    const token = socket.handshake.auth?.token;
+
+    if (!token) {
+      return next(new Error("Authentication required. Please log in."));
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    const user = await User.findById(decoded.userId)
+      .select("_id name email")
+      .lean();
+
+    if (!user) {
+      return next(new Error("User account not found."));
+    }
+
+    socket.data.userId = String(user._id);
+    socket.data.userName = user.name;
+
+    next();
+  } catch (error) {
+    next(new Error("Invalid or expired login session."));
+  }
+});
+
 // ---------- Friends Arena ----------
 registerArenaSocket(io);
+
 
 // ---------- Graceful Shutdown ----------
 let shuttingDown = false;
